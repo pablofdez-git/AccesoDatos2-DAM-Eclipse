@@ -1,6 +1,14 @@
-{
-  "id": 1,
-  "nombre": "Taladro percutor",
-  "precio": 89.9,
-  "stock": 12
-}
+[
+	{
+	  "id": 1,
+	  "nombre": "Taladro percutor",
+	  "precio": 89.9,
+	  "stock": 12
+	},
+	{
+	  "id": 2,
+	  "nombre": "Taladro",
+	  "precio": 70.9,
+	  "stock": 15
+	}
+]
