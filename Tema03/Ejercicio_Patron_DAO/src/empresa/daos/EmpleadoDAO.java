@@ -183,4 +183,47 @@ public class EmpleadoDAO {
 	}
 	
 	
+	public void insertarEmpleadosLote(List<Empleado> empleados) throws SQLException {
+		String sql = "INSERT INTO EMPLEADOS (NUMEMP, NOMBRE, EDAD, OFICINA, PUESTO) VALUES (?, ?, ?, ?, ?)";
+		Connection con = ConexionBD.getInstanciaConexion().getConexion();
+
+		try {
+			con.setAutoCommit(false);
+
+			try (PreparedStatement ps = con.prepareStatement(sql)) {
+				for (Empleado e : empleados) {
+					ps.setInt(1, e.getNumemp());
+					ps.setString(2, e.getNombre());
+
+					if (e.getEdad() == null) {
+						ps.setNull(3, Types.INTEGER);
+					} else {
+						ps.setInt(3, e.getEdad());
+					}
+
+					if (e.getOficina() == null) {
+						ps.setNull(4, Types.INTEGER);
+					} else {
+						ps.setInt(4, e.getOficina());
+					}
+
+					ps.setString(5, e.getPuesto());
+					ps.addBatch();
+				}
+				int[] resultados = ps.executeBatch();
+				System.out.println("Empleados procesados en el lote: " + resultados.length);
+			}
+			
+			con.commit();
+			
+		} catch (SQLException ex) {
+			con.rollback();
+			System.out.println("Transacción abortada (ROLLBACK): " + ex.getMessage());
+			throw ex;
+		} finally {
+			con.setAutoCommit(true);
+		}
+	}
+	
+	
 }

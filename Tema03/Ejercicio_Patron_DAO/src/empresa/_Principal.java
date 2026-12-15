@@ -4,11 +4,16 @@ import java.util.Scanner;
 
 import empresa.utilities.EmpleadoUtilities;
 import empresa.utilities.OficinaUtilities;
+import conexion.ConexionBD;
 
 public class _Principal {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
+		if (ConexionBD.getInstanciaConexion().getConexion() == null) {
+		    System.out.println("No se ha podido conectar a la base de datos.");
+		    return;
+		}
 		String opcion;
 
 		do {
@@ -40,7 +45,7 @@ public class _Principal {
 				case "8": OficinaUtilities.listarOficinasSuperficieMayor(sc); break;
 				case "9": OficinaUtilities.modificarOficinas(sc); break;
 				case "10": EmpleadoUtilities.contarEmpleadosCiudad(sc); break;
-				case "0": System.out.println("Saliendo..."); break;
+				case "0": System.out.println("Saliendo..."); ConexionBD.getInstanciaConexion().desconectar(); break;
 				default: System.out.println("Opción no válida");
 			}
 		} while (!opcion.equals("0"));

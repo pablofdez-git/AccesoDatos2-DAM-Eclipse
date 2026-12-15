@@ -7,11 +7,11 @@ public class Empleado {
 	
 	private int numemp;
 	private String nombre;
-	private int edad;
+	private Integer edad;
 	private Integer oficina;
 	private String puesto;
 	
-	public Empleado(int numemp, String nombre, int edad, Integer oficina, String puesto) {
+	public Empleado(int numemp, String nombre, Integer edad, Integer oficina, String puesto) {
 		this.numemp = numemp;
 		setNombre(nombre);
 		this.edad = edad;
@@ -39,11 +39,11 @@ public class Empleado {
         }
 	}
 
-	public int getEdad() {
+	public Integer getEdad() {
 		return edad;
 	}
 
-	public void setEdad(int edad) {
+	public void setEdad(Integer edad) {
 		this.edad = edad;
 	}
 

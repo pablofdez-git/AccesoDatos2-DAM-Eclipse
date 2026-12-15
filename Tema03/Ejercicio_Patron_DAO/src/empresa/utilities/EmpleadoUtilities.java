@@ -86,6 +86,11 @@ public class EmpleadoUtilities {
 			System.out.println("No existe la oficina de destino");
 			oficinaDt = leerEntero(sc, "Introduce una oficina que exista: ");
 		}
+		
+		if (oficinaOg == oficinaDt) {
+		    System.out.println("La oficina de origen y destino son la misma");
+		    return;
+		}
 
 		int cambiados = 0;
 		for (Empleado e : EmpleadoDAO.listaEmpleados()) {
